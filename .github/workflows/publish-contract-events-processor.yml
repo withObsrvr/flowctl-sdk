@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       image_tag:
-        description: Image tag to publish (for example, v0.1.7)
+        description: Image tag to publish (for example, v0.1.8)
         required: true
         type: string
       platforms:

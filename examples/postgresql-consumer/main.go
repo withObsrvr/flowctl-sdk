@@ -40,7 +40,7 @@ func main() {
 	// Run the consumer
 	consumer.Run(consumer.ConsumerConfig{
 		ConsumerName: "PostgreSQL Consumer",
-		InputType:    "stellar.contract.event.v1",
+		InputType:    "stellar.contract.events.v1",
 		OnEvent: func(ctx context.Context, event *flowctlv1.Event) error {
 			log.Printf("Consumer received event with payload size: %d bytes", len(event.Payload))
 

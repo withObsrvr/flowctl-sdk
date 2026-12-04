@@ -17,12 +17,12 @@ func main() {
 
 	consumer.Run(consumer.ConsumerConfig{
 		ConsumerName: "DuckDB Consumer",
-		InputTypes:   []string{"stellar.ledger.v1", "contract.event.v1"},
+		InputTypes:   []string{"stellar.ledger.v1", "stellar.contract.events.v1"},
 		OnEvent: func(ctx context.Context, event *flowctlv1.Event) error {
 			switch event.Type {
 			case "stellar.ledger.v1":
 				return handleLedgerEvent(db, event)
-			case "contract.event.v1":
+			case "stellar.contract.events.v1":
 				return handleContractEvent(db, event)
 			default:
 				fmt.Printf("Unknown event type: %s\n", event.Type)

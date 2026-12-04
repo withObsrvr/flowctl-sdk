@@ -7,7 +7,7 @@ Standalone Flowctl processor that extracts contract events from Stellar ledgers.
 The published image is available from Docker Hub:
 
 ```sh
-docker pull withobsrvr/contract-events-processor:v0.1.7
+docker pull withobsrvr/contract-events-processor:v0.1.8
 ```
 
 Run it with the Stellar network passphrase and expose its gRPC and health ports:
@@ -17,7 +17,7 @@ docker run --rm \
   -e NETWORK_PASSPHRASE="Public Global Stellar Network ; September 2015" \
   -p 50051:50051 \
   -p 8088:8088 \
-  withobsrvr/contract-events-processor:v0.1.7
+  withobsrvr/contract-events-processor:v0.1.8
 ```
 
 The image can also be built locally from this directory:

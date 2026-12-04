@@ -6,7 +6,7 @@ A simple example demonstrating how to build a consumer that stores events in a d
 
 This consumer:
 - Accepts events via gRPC streaming
-- Handles multiple event types (stellar.ledger.v1, contract.event.v1)
+- Handles multiple event types (stellar.ledger.v1, stellar.contract.events.v1)
 - Processes events concurrently with configurable limit
 - Stores events in a database (mock implementation, easily replaced with real DuckDB)
 - Automatic control plane integration
@@ -32,7 +32,7 @@ FLOWCTL_ENDPOINT=localhost:8080 ./duckdb-consumer
 ```go
 config := consumer.DefaultConfig()
 config.ID = "duckdb-consumer"
-config.InputEventTypes = []string{"stellar.ledger.v1", "contract.event.v1"}
+config.InputEventTypes = []string{"stellar.ledger.v1", "stellar.contract.events.v1"}
 config.MaxConcurrent = 10 // Process up to 10 events concurrently
 
 cons, _ := consumer.New(config)
@@ -50,7 +50,7 @@ cons.OnConsume(func(ctx context.Context, event *flowctlv1.Event) error {
     switch event.Type {
     case "stellar.ledger.v1":
         return storeLedgerInDB(db, event)
-    case "contract.event.v1":
+    case "stellar.contract.events.v1":
         return storeContractEventInDB(db, event)
     default:
         return nil // Skip unknown events

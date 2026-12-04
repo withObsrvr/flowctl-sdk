@@ -28,7 +28,7 @@ import (
 func main() {
 	stellar.Run(stellar.ProcessorConfig{
 		ProcessorName: "Contract Events Processor",
-		OutputType:    "stellar.contract.event.v1",
+		OutputType:    "stellar.contract.events.v1",
 		ProcessLedger: func(passphrase string, ledger xdr.LedgerCloseMeta) (proto.Message, error) {
 			// Use the contract events processor from flowctl-sdk
 			processor := contract_events.NewEventsProcessor(passphrase)

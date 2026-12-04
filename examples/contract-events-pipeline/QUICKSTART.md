@@ -148,7 +148,7 @@ The SDK makes it easy to add new consumers:
 // Your custom consumer
 consumer.Run(consumer.ConsumerConfig{
     ConsumerName: "My Consumer",
-    InputType:    "stellar.contract.event.v1",
+    InputType:    "stellar.contract.events.v1",
     OnEvent: func(ctx context.Context, event *flowctlv1.Event) error {
         // Process the event however you want!
         // - Send to webhook

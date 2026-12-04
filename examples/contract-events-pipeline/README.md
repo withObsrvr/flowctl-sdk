@@ -212,7 +212,7 @@ consumer:
   name: "PostgreSQL Consumer"
   description: "Stores Stellar contract events in PostgreSQL"
   version: "1.0.0"
-  input: "stellar.contract.event.v1"
+  input: "stellar.contract.events.v1"
   output: ""  # Terminal consumer
 
 database:

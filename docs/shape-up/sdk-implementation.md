@@ -289,7 +289,7 @@ func main() {
         contractEvents := extractContractEvents(event.Payload)
 
         return &flowctlv1.Event{
-            Type: "contract.event.v1",
+            Type: "stellar.contract.events.v1",
             Payload: marshalContractEvents(contractEvents),
         }, nil
     })
@@ -313,13 +313,13 @@ func main() {
 
     config := consumer.DefaultConfig()
     config.ID = "postgres-consumer"
-    config.InputEventTypes = []string{"contract.event.v1"}
+    config.InputEventTypes = []string{"stellar.contract.events.v1"}
 
     cons, _ := consumer.New(config)
 
     cons.OnConsume(func(ctx context.Context, event *flowctlv1.Event) error {
         switch event.Type {
-        case "contract.event.v1":
+        case "stellar.contract.events.v1":
             return insertContractEvent(db, event)
         default:
             return fmt.Errorf("unknown event type: %s", event.Type)
