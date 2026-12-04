@@ -2,11 +2,9 @@ module github.com/withObsrvr/flowctl-sdk/examples/contract-events-processor
 
 go 1.26.1
 
-replace github.com/withObsrvr/flowctl-sdk => ../..
-
 require (
 	github.com/stellar/go-stellar-sdk v0.9.0
-	github.com/withObsrvr/flowctl-sdk v0.0.0-00010101000000-000000000000
+	github.com/withObsrvr/flowctl-sdk v0.1.6
 	google.golang.org/protobuf v1.36.11
 )
 
